@@ -1,0 +1,28 @@
+{
+  "name": "sol-preflight",
+  "version": "0.1.0",
+  "description": "Zero-dependency Solana Anchor IDL security auditor, upgrade compatibility differ, RPC preflight estimator, and MCP server.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "sol-preflight": "./bin/sol-preflight.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/sol-preflight.test.mjs",
+    "benchmark": "node scripts/benchmark.mjs",
+    "audit:demo": "node bin/sol-preflight.mjs audit fixtures/vault-v1.json",
+    "diff:demo": "node bin/sol-preflight.mjs diff fixtures/vault-v1.json fixtures/vault-v2.json"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "solana",
+    "anchor",
+    "idl",
+    "security",
+    "audit",
+    "mcp",
+    "preflight"
+  ]
+}
