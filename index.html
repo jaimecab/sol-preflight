@@ -1,0 +1,425 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>sol-preflight · Anchor IDL comparison</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f2;color:#182b28;font:16px/1.5 system-ui,sans-serif}main,header{width:min(980px,92%);margin:auto}header,.line,.filters,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:22px 0;border-bottom:1px solid #d6ddd4}header strong{font:700 19px monospace}i{color:#06795a;margin-right:8px}a{color:#096450}h1{font-size:clamp(34px,5vw,53px);letter-spacing:-.05em;line-height:1.04;margin:32px 0 12px}p{margin:4px 0 10px;color:#425853}button,.pick{font:inherit;cursor:pointer;background:transparent;border:0;color:inherit;padding:8px 12px;border-radius:8px}button:hover,.pick:hover{background:#e2eee7}button:focus-visible,.pick:focus-within{outline:3px solid #219475;outline-offset:3px}.files{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0 20px}.pick{background:white;border:1px solid #c9d6cb;display:grid;grid-template-columns:1fr auto;align-items:center;padding:18px;position:relative;overflow-wrap:anywhere;gap:4px}.pick small{grid-column:1/3;color:#526960}.pick b{font:600 15px monospace}.pick span{color:#06795a;font-weight:600;font-size:14px}.pick input{position:absolute;width:1px;height:1px;opacity:0}.hero{background:#122e2b;color:#fff;padding:22px 26px;border-radius:16px}.hero p,.hero code{color:#b4efce}.hero button{background:#b4efce;color:#122e2b;font-weight:600}.hero button:hover{background:#d8ffe3}h2{font-size:25px;letter-spacing:-.03em;margin:4px 0 0}.filters{justify-content:flex-start;gap:6px;margin:16px 0}.filters button{font-size:14px}.filters button[aria-pressed=true]{background:#d8e6db}.filters b{margin-left:5px}article{display:grid;grid-template-columns:100px auto;align-items:start;padding:17px 18px;background:white;border-bottom:1px solid #e3e9e3;gap:10px;overflow-wrap:anywhere}article span{justify-self:start;padding:3px 8px;border-radius:5px;font:600 13px system-ui}.breaking{background:#ffe5d9;color:#9e3219}.safe{background:#dcf4ea;color:#075b41}.warning{background:#fff1b7;color:#755102}article p{margin:5px 0 0;font-size:15px}code{font:600 14px monospace;overflow-wrap:anywhere}small,nav,.line{font-size:14px}footer{margin:22px 0 52px;font-size:14px}pre{white-space:pre-wrap}#error{color:#982e1c}.line{margin-top:19px}#status{font-weight:650}summary{cursor:pointer}@media(max-width:600px){.files{grid-template-columns:1fr;gap:8px}article{grid-template-columns:1fr}.filters button{padding:7px}.hero{padding:18px}nav{gap:7px}.pick{padding:12px}}
+</style></head>
+<body><header><strong><i>◩</i>sol-preflight</strong><nav><small>Runs locally</small><a href="https://github.com/jaimecab/sol-preflight" target="_blank" rel="noopener noreferrer">Source &amp; CLI ↗</a></nav></header>
+<main><h1>What changed in your Anchor IDL?</h1><p>Compare a release with its proposed upgrade. Both JSON files stay in this browser.</p>
+<div class="line"><span id="status">Example comparison</span><button id="reset">Reset to example ↺</button></div>
+<div class="files"><label class="pick"><small>01 &nbsp; Current release</small><b id="beforename"></b><span>Choose file</span><input type="file" id="before" accept=".json,application/json"></label>
+<label class="pick"><small>02 &nbsp; Proposed upgrade</small><b id="aftername"></b><span>Choose file</span><input type="file" id="after" accept=".json,application/json"></label></div>
+<p role="alert" id="error"></p>
+<section id="result" hidden><div class="hero line"><div aria-live="polite"><code id="program"></code><h2 id="headline"></h2><p id="summary"></p></div><button id="save">Download JSON ↓</button></div>
+<div class="filters"><button data-filter="all">All <b></b></button><button data-filter="breaking">Breaking <b></b></button><button data-filter="warning">Review <b></b></button><button data-filter="safe">Additive <b></b></button></div><div id="rows"></div></section>
+<footer><p>Checks instruction signatures, account requirements and top-level account fields. The browser preview also flags argument renames and optional accounts becoming mandatory. Nested type changes and program behavior require separate review. Check findings against source and client tests before deploying.</p><details><summary>MIT license</summary><pre>MIT License
+
+Copyright (c) 2026 jaimecab
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></details></footer></main>
+<script>const demo = [{"address":"Vau1t1111111111111111111111111111111111111","metadata":{"name":"treasury_vault","version":"1.0.0","spec":"0.1.0"},"instructions":[{"name":"initialize_vault","discriminator":[1,2,3,4,5,6,7,8],"accounts":[{"name":"authority","writable":true,"signer":true},{"name":"vault","writable":true,"pda":{"seeds":[{"kind":"const","value":[118,97,117,108,116]}]}},{"name":"system_program","address":"11111111111111111111111111111111"}],"args":[{"name":"fee_bps","type":"u16"}]},{"name":"emergency_withdraw","discriminator":[9,10,11,12,13,14,15,16],"accounts":[{"name":"admin","writable":false,"signer":false},{"name":"vault","writable":true},{"name":"destination","writable":true}],"args":[{"name":"amount","type":"u64"}]},{"name":"update_config","discriminator":[9,10,11,12,13,14,15,16],"accounts":[{"name":"authority","writable":false,"signer":true},{"name":"config","writable":true,"pda":{"seeds":[]}}],"args":[{"name":"paused","type":"bool"}]}],"accounts":[{"name":"VaultState","discriminator":[20,21,22,23,24,25,26,27]}],"types":[{"name":"VaultState","type":{"kind":"struct","fields":[{"name":"authority","type":"pubkey"},{"name":"total_deposited","type":"u64"},{"name":"fee_bps","type":"u16"}]}}],"errors":[{"code":6000,"name":"Unauthorized","msg":"Signer is not vault authority"},{"code":6000,"name":"VaultPaused","msg":"Vault is currently paused"}]},{"address":"Vau1t1111111111111111111111111111111111111","metadata":{"name":"treasury_vault","version":"1.1.0","spec":"0.1.0"},"instructions":[{"name":"initialize_vault","discriminator":[1,2,3,4,5,6,7,8],"accounts":[{"name":"authority","writable":true,"signer":true},{"name":"vault","writable":true,"pda":{"seeds":[{"kind":"const","value":[118,97,117,108,116]}]}},{"name":"system_program","address":"11111111111111111111111111111111"}],"args":[{"name":"fee_bps","type":"u32"},{"name":"guardian","type":"pubkey"}]},{"name":"emergency_withdraw","discriminator":[9,10,11,12,13,14,15,16],"accounts":[{"name":"admin","writable":false,"signer":true},{"name":"vault","writable":true,"pda":{"seeds":[]}},{"name":"destination","writable":true}],"args":[{"name":"amount","type":"u64"}]},{"name":"pause_vault","discriminator":[31,32,33,34,35,36,37,38],"accounts":[{"name":"authority","writable":false,"signer":true},{"name":"config","writable":true,"pda":{"seeds":[]}}],"args":[]}],"accounts":[{"name":"VaultState","discriminator":[20,21,22,23,24,25,26,27]}],"types":[{"name":"VaultState","type":{"kind":"struct","fields":[{"name":"authority","type":"pubkey"},{"name":"total_deposited","type":"u64"},{"name":"fee_bps","type":"u16"},{"name":"paused","type":"bool"}]}}],"errors":[{"code":6000,"name":"Unauthorized","msg":"Signer is not vault authority"},{"code":6001,"name":"VaultPaused","msg":"Vault is currently paused"}]}];
+function toSnakeCase(name) {
+  return String(name)
+    .replace(/([a-z0-9])([A-Z])/g, '$1_$2')
+    .replace(/[-\s]+/g, '_')
+    .toLowerCase();
+}
+
+
+function anchorDiscriminator() { throw Error("Missing discriminator"); }
+
+
+function flattenAccounts(accounts = [], prefix = '') {
+  const out = [];
+  for (const acc of accounts) {
+    if (Array.isArray(acc.accounts)) {
+      const nextPrefix = prefix ? `${prefix}.${acc.name}` : acc.name;
+      out.push(...flattenAccounts(acc.accounts, nextPrefix));
+    } else {
+      out.push({
+        name: prefix ? `${prefix}.${acc.name}` : acc.name,
+        rawName: acc.name,
+        isMut: Boolean(acc.writable ?? acc.isMut),
+        isSigner: Boolean(acc.signer ?? acc.isSigner),
+        isOptional: Boolean(acc.optional ?? acc.isOptional),
+        hasPda: Boolean(acc.pda),
+        relations: Array.isArray(acc.relations) ? acc.relations : [],
+        address: acc.address ?? null,
+      });
+    }
+  }
+  return out;
+}
+
+
+function normalizeIdl(idl) {
+  if (!idl || typeof idl !== 'object') {
+    throw new Error('IDL must be a JSON object');
+  }
+  const name = idl.metadata?.name ?? idl.name ?? 'unnamed_program';
+  const version = idl.metadata?.version ?? idl.version ?? '0.0.0';
+  const spec = idl.metadata?.spec ?? (Array.isArray(idl.instructions) && idl.instructions[0]?.discriminator ? '0.30+' : '0.29');
+
+  const instructions = (idl.instructions ?? []).map((ix) => {
+    const discHex = Array.isArray(ix.discriminator)
+      ? hex(ix.discriminator)
+      : anchorDiscriminator(ix.name);
+    return {
+      name: ix.name,
+      discriminator: discHex,
+      accounts: flattenAccounts(ix.accounts ?? []),
+      args: (ix.args ?? []).map((a) => ({
+        name: a.name,
+        type: normalizeType(a.type),
+      })),
+    };
+  });
+
+  // In Anchor 0.30+, account field structs live in `types` referenced by name.
+  const typeMap = new Map();
+  for (const t of idl.types ?? []) {
+    typeMap.set(t.name, t.type);
+  }
+
+  const accounts = (idl.accounts ?? []).map((acc) => {
+    const def = acc.type ?? typeMap.get(acc.name) ?? null;
+    const fields = def?.kind === 'struct' && Array.isArray(def.fields)
+      ? def.fields.map((f, idx) => ({
+          index: idx,
+          name: f.name ?? `field_${idx}`,
+          type: normalizeType(f.type),
+        }))
+      : null;
+    return { name: acc.name, fields };
+  });
+
+  const errors = (idl.errors ?? []).map((e) => ({
+    code: e.code,
+    name: e.name,
+    msg: e.msg ?? '',
+  }));
+
+  return { name, version, spec, instructions, accounts, errors };
+}
+
+function normalizeType(t) {
+  if (typeof t === 'string') return t;
+  if (t && typeof t === 'object') {
+    if ('defined' in t) {
+      return typeof t.defined === 'string' ? `defined(${t.defined})` : `defined(${t.defined?.name ?? 'unknown'})`;
+    }
+    if ('option' in t) return `option(${normalizeType(t.option)})`;
+    if ('vec' in t) return `vec(${normalizeType(t.vec)})`;
+    if ('array' in t && Array.isArray(t.array)) {
+      return `array(${normalizeType(t.array[0])},${t.array[1]})`;
+    }
+    if ('coption' in t) return `coption(${normalizeType(t.coption)})`;
+  }
+  return JSON.stringify(t);
+}
+function diffIdls(rawOld, rawNew) {
+  const oldIdl = normalizeIdl(rawOld);
+  const newIdl = normalizeIdl(rawNew);
+  const changes = [];
+
+  const oldIxMap = new Map(oldIdl.instructions.map((ix) => [ix.name, ix]));
+  const newIxMap = new Map(newIdl.instructions.map((ix) => [ix.name, ix]));
+
+  for (const [name, oldIx] of oldIxMap.entries()) {
+    const newIx = newIxMap.get(name);
+    if (!newIx) {
+      changes.push({
+        kind: 'INSTRUCTION_REMOVED',
+        severity: 'breaking',
+        target: name,
+        message: `Instruction "${name}" was removed.`,
+      });
+      continue;
+    }
+
+    if (oldIx.discriminator !== newIx.discriminator) {
+      changes.push({
+        kind: 'DISCRIMINATOR_CHANGED',
+        severity: 'breaking',
+        target: name,
+        message: `Discriminator for "${name}" changed from 0x${oldIx.discriminator} to 0x${newIx.discriminator}.`,
+      });
+    }
+
+    // Argument layout check (Borsh is positional)
+    const maxArgs = Math.max(oldIx.args.length, newIx.args.length);
+    for (let i = 0; i < maxArgs; i++) {
+      const oa = oldIx.args[i];
+      const na = newIx.args[i];
+      if (oa && !na) {
+        changes.push({
+          kind: 'ARG_REMOVED',
+          severity: 'breaking',
+          target: `${name}.args[${i}]`,
+          message: `Argument "${oa.name}: ${oa.type}" removed from "${name}".`,
+        });
+      } else if (!oa && na) {
+        changes.push({
+          kind: 'ARG_ADDED',
+          severity: 'breaking',
+          target: `${name}.args[${i}]`,
+          message: `New required argument "${na.name}: ${na.type}" added to "${name}".`,
+        });
+      } else if (oa.type !== na.type) {
+        changes.push({
+          kind: 'ARG_TYPE_CHANGED',
+          severity: 'breaking',
+          target: `${name}.args[${i}]`,
+          message: `Argument "${oa.name}" type changed from "${oa.type}" to "${na.type}" in "${name}".`,
+        });
+      }
+    }
+
+    // Account layout check
+    const maxAcc = Math.max(oldIx.accounts.length, newIx.accounts.length);
+    for (let i = 0; i < maxAcc; i++) {
+      const oa = oldIx.accounts[i];
+      const na = newIx.accounts[i];
+      if (oa && !na) {
+        changes.push({
+          kind: 'ACCOUNT_REMOVED',
+          severity: 'breaking',
+          target: `${name}.accounts[${i}]`,
+          message: `Account "${oa.name}" removed from "${name}".`,
+        });
+      } else if (!oa && na) {
+        changes.push({
+          kind: 'ACCOUNT_ADDED',
+          severity: na.isOptional ? 'warning' : 'breaking',
+          target: `${name}.accounts[${i}]`,
+          message: `Account "${na.name}" added to "${name}"${na.isOptional ? ' (optional)' : ' (required)'}.`,
+        });
+      } else {
+        if (oa.name !== na.name) {
+          changes.push({
+            kind: 'ACCOUNT_REORDERED',
+            severity: 'warning',
+            target: `${name}.accounts[${i}]`,
+            message: `Account position ${i} in "${name}" changed from "${oa.name}" to "${na.name}".`,
+          });
+        }
+        if (!oa.isMut && na.isMut) {
+          changes.push({
+            kind: 'ACCOUNT_PRIVILEGE_ESCALATED',
+            severity: 'breaking',
+            target: `${name}.${na.name}`,
+            message: `Account "${na.name}" in "${name}" changed from read-only to writable.`,
+          });
+        }
+        if (!oa.isSigner && na.isSigner) {
+          changes.push({
+            kind: 'SIGNER_NOW_REQUIRED',
+            severity: 'breaking',
+            target: `${name}.${na.name}`,
+            message: `Account "${na.name}" in "${name}" now requires a signer.`,
+          });
+        }
+        if (oa.isSigner && !na.isSigner) {
+          changes.push({
+            kind: 'SIGNER_REMOVED',
+            severity: 'warning',
+            target: `${name}.${na.name}`,
+            message: `Account "${na.name}" in "${name}" is no longer marked as signer — review authorization.`,
+          });
+        }
+      }
+    }
+  }
+
+  for (const name of newIxMap.keys()) {
+    if (!oldIxMap.has(name)) {
+      changes.push({
+        kind: 'INSTRUCTION_ADDED',
+        severity: 'safe',
+        target: name,
+        message: `New instruction "${name}" added.`,
+      });
+    }
+  }
+
+  // On-chain account struct Borsh layout compatibility
+  const oldAccMap = new Map(oldIdl.accounts.map((a) => [a.name, a]));
+  const newAccMap = new Map(newIdl.accounts.map((a) => [a.name, a]));
+
+  for (const [name, oldAcc] of oldAccMap.entries()) {
+    const newAcc = newAccMap.get(name);
+    if (!newAcc) {
+      changes.push({
+        kind: 'STATE_ACCOUNT_REMOVED',
+        severity: 'breaking',
+        target: `accounts.${name}`,
+        message: `Account struct "${name}" was removed (existing on-chain state orphaned).`,
+      });
+      continue;
+    }
+    if (!oldAcc.fields || !newAcc.fields) continue;
+    const minLen = Math.min(oldAcc.fields.length, newAcc.fields.length);
+    for (let i = 0; i < minLen; i++) {
+      const of = oldAcc.fields[i];
+      const nf = newAcc.fields[i];
+      if (of.name !== nf.name || of.type !== nf.type) {
+        changes.push({
+          kind: 'STATE_FIELD_CHANGED',
+          severity: 'breaking',
+          target: `accounts.${name}.${of.name}`,
+          message: `Field ${i} of "${name}" changed from "${of.name}: ${of.type}" to "${nf.name}: ${nf.type}" (breaks Borsh deserialization).`,
+        });
+      }
+    }
+    if (newAcc.fields.length > oldAcc.fields.length) {
+      changes.push({
+        kind: 'STATE_FIELD_APPENDED',
+        severity: 'breaking',
+        target: `accounts.${name}`,
+        message: `Account struct "${name}" appended ${newAcc.fields.length - oldAcc.fields.length} field(s); existing accounts require migration/realloc.`,
+      });
+    } else if (newAcc.fields.length < oldAcc.fields.length) {
+      changes.push({
+        kind: 'STATE_FIELD_REMOVED',
+        severity: 'breaking',
+        target: `accounts.${name}`,
+        message: `Account struct "${name}" removed ${oldAcc.fields.length - newAcc.fields.length} field(s) (breaks Borsh layout).`,
+      });
+    }
+  }
+
+  for (const name of newAccMap.keys()) {
+    if (!oldAccMap.has(name)) {
+      changes.push({
+        kind: 'STATE_ACCOUNT_ADDED',
+        severity: 'safe',
+        target: `accounts.${name}`,
+        message: `New account struct "${name}" added.`,
+      });
+    }
+  }
+
+  const counts = { breaking: 0, warning: 0, safe: 0 };
+  for (const c of changes) counts[c.severity] = (counts[c.severity] ?? 0) + 1;
+
+  const recommendedSemverBump = counts.breaking > 0
+    ? 'major'
+    : counts.warning > 0 || changes.some((c) => c.severity === 'safe')
+      ? 'minor'
+      : 'patch';
+
+  return {
+    program: newIdl.name,
+    fromVersion: oldIdl.version,
+    toVersion: newIdl.version,
+    compatible: counts.breaking === 0,
+    recommendedSemverBump,
+    counts,
+    changes,
+  };
+}
+
+const hex=bytes=>Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join('');
+async function prepare(raw){
+ if(!Array.isArray(raw?.instructions))throw Error('Choose an Anchor IDL containing an instructions array.');
+ const copy=structuredClone(raw);
+ const seen=new Set();
+ for(const ix of copy.instructions){
+   if(!ix?.name||typeof ix.name!=='string'||seen.has(ix.name))throw Error('Each instruction needs a unique name.');
+   seen.add(ix.name);
+   if(ix.discriminator===undefined){
+     const key=new TextEncoder().encode('global:'+toSnakeCase(ix.name));
+     ix.discriminator=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',key)).slice(0,8));
+   }
+   if(!Array.isArray(ix.discriminator)||!ix.discriminator.length||!ix.discriminator.every(x=>Number.isInteger(x)&&x>=0&&x<256))throw Error('Invalid discriminator for '+ix.name);
+ }
+ return copy;
+}
+async function compare(a,b){
+ const [before,after]=await Promise.all([prepare(a),prepare(b)]);
+ const out=diffIdls(before,after);
+ const lookup=new Map(normalizeIdl(after).instructions.map(x=>[x.name,x]));
+ function add(kind,severity,target,message){out.changes.push({kind,severity,target,message});out.counts[severity]++}
+ for(const ix of normalizeIdl(before).instructions){
+   const next=lookup.get(ix.name);
+   if(!next)continue;
+   ix.args.forEach((v,i)=>{
+    const n=next.args[i];
+    if(n&&n.type===v.type&&n.name!==v.name)add('ARG_NAME_CHANGED','warning',ix.name+'.args['+i+']','Argument '+v.name+' is now '+n.name+'. Check for a rename or a change in argument order.');
+   });
+   ix.accounts.forEach((v,i)=>{
+    const n=next.accounts[i];
+    if(n&&v.name===n.name&&v.isOptional&&!n.isOptional)add('ACCOUNT_NOW_REQUIRED','breaking',ix.name+'.'+v.name,'Previously optional account '+v.name+' is now required.');
+   });
+ }
+ out.compatible=!out.counts.breaking;
+ if(!out.compatible)out.recommendedSemverBump='major';
+ else if(out.counts.warning)out.recommendedSemverBump='minor';
+ return out;
+}
+// UI binding
+const el=id=>document.getElementById(id);
+let report=null,filter='all',generation=0;
+function node(tag,s,cls){const n=document.createElement(tag); n.textContent=s;n.className=cls||'';return n}
+function show(){
+ const rows=el('rows');rows.replaceChildren();
+ for(const btn of document.querySelectorAll('[data-filter]')){
+  const k=btn.dataset.filter;btn.setAttribute('aria-pressed',String(filter===k));
+  btn.querySelector('b').textContent=k==='all'?report.changes.length:report.counts[k];
+ }
+ for(const change of report.changes){
+   if(filter!=='all'&&change.severity!==filter)continue;
+   const box=node('article','');
+   const info=node('div','');
+   info.append(node('code',change.target),node('p',change.message));
+   box.append(node('span',({safe:'Additive',warning:'Review',breaking:'Breaking'})[change.severity],change.severity),info);
+   rows.append(box);
+ }
+ if(!rows.childElementCount)rows.append(node('p',report.changes.length?'No changes in this category.':'No changes detected in the compared fields.'));
+}
+async function run(){
+ const g=++generation;
+ el('error').textContent='';el('result').hidden=true;report=null;
+ try{
+ const inputs=await Promise.all(['before','after'].map(async(id,i)=>{
+   const f=el(id).files[0];
+   el(id+'name').textContent=f?f.name:'vault-v'+(i+1)+'.json · sample';
+   if(!f)return demo[i];
+   if(f.size>2*1024*1024)throw Error('Please use a JSON file smaller than 2 MB.');
+   try{return JSON.parse(await f.text())}catch{throw Error('Invalid JSON in '+f.name)}
+ }));
+ const r=await compare(...inputs);
+ if(g!==generation)return;
+ report=r;
+ el('program').textContent=[r.program,r.fromVersion+' → '+r.toVersion].join('   /   ');
+ el('headline').textContent=r.counts.breaking?'Review before release':r.counts.warning?'Manual review needed':'No breaking changes detected';
+ el('summary').textContent=r.counts.breaking+' breaking · '+r.counts.warning+' for review · '+r.counts.safe+' additive';
+ const n=Number(!!el('before').files[0])+Number(!!el('after').files[0]);
+ el('status').textContent=n===0?'Example comparison':n===1?'One sample is still in use':'Your local comparison';
+ el('result').hidden=false; filter='all';show();
+ }catch(e){if(g===generation)el('error').textContent=e.message}
+}
+for(const btn of document.querySelectorAll('[data-filter]'))btn.onclick=()=>{filter=btn.dataset.filter;show()};
+for(const id of ['before','after'])el(id).onchange=run;
+el('reset').onclick=()=>{el('before').value=el('after').value='';run()};
+el('save').onclick=()=>{
+ if(!report)return;
+ const payload={comparison:el('status').textContent,scope:'Selected Anchor IDL changes only. Verify against source and client tests.',...report};
+ const a=node('a','');a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));a.download='sol-preflight-diff.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+run();
+</script></body></html>
